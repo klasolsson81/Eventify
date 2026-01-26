@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\GeorgiaM\\Desktop\\Programmering\\DATABASER\\Eventify\\.vs\\Eventify consoleapp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5542E064-B6FB-4B27-AAFD-2853613EA750}|Eventify consoleapp\\Eventify consoleapp.csproj|c:\\users\\georgiam\\desktop\\programmering\\databaser\\eventify\\.vs\\eventify consoleapp\\eventify consoleapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5542E064-B6FB-4B27-AAFD-2853613EA750}|Eventify consoleapp\\Eventify consoleapp.csproj|solutionrelative:eventify consoleapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\GeorgiaM\\Desktop\\Programmering\\DATABASER\\Eventify\\.vs\\Eventify consoleapp\\Eventify consoleapp\\Program.cs",
+              "RelativeDocumentMoniker": "Eventify consoleapp\\Program.cs",
+              "ToolTip": "C:\\Users\\GeorgiaM\\Desktop\\Programmering\\DATABASER\\Eventify\\.vs\\Eventify consoleapp\\Eventify consoleapp\\Program.cs",
+              "RelativeToolTip": "Eventify consoleapp\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T12:00:14.567Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
