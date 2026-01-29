@@ -1,84 +1,66 @@
-﻿using Eventify.Data;
+using Eventify.Data;
 using Eventify.Services;
 using Eventify.Services.Interfaces;
+using Eventify.UI;
 using Microsoft.EntityFrameworkCore;
-using Eventify.Models;
 using Microsoft.Extensions.Configuration;
+using Spectre.Console;
 
 namespace Eventify
 {
-    internal class Program
-    {
-        static async Task Main(string[] args)
-        {
-
-			// Build configuration
+	internal class Program
+	{
+		static void Main(string[] args)
+		{
+			// Bygg konfiguration från appsettings-filer
 			var config = new ConfigurationBuilder()
-			.SetBasePath(Directory.GetCurrentDirectory())
-			.AddJsonFile("appsettings.json", optional: false)
-			.AddJsonFile("appsettings.Development.json", optional: true)
-			.Build();
+				.SetBasePath(Directory.GetCurrentDirectory())
+				.AddJsonFile("appsettings.json", optional: false)
+				.AddJsonFile("appsettings.Development.json", optional: true)
+				.Build();
 
-
-			// Get connection string
+			// Hämta connection string
 			var connectionString = config.GetConnectionString("EventifyDb");
-
 
 			if (string.IsNullOrWhiteSpace(connectionString))
 			{
-				Console.WriteLine("ERROR: Connection string 'EventifyDb' is missing.");
+				AnsiConsole.MarkupLine("[red]FEL: Connection string 'EventifyDb' saknas i appsettings.json[/]");
 				return;
 			}
 
+			// Bygg DbContext
 			var options = new DbContextOptionsBuilder<AppDbContext>()
 				.UseSqlServer(connectionString)
 				.Options;
 
 			using var context = new AppDbContext(options);
 
-			Console.WriteLine("Create new customer");
-
-			Console.Write("First name: ");
-			string firstName = Console.ReadLine();
-
-			Console.Write("Last name: ");
-			string lastName = Console.ReadLine();
-
-			Console.Write("Email: ");
-			string email = Console.ReadLine();
-
-			Console.Write("Phone (optional): ");
-			string phone = Console.ReadLine();
-
-			
-			// Create service
+			// Skapa alla services
 			ICustomerService customerService = new CustomerService(context);
-			var customer = new Customer
-			{
-				FirstName = firstName,
-				LastName = lastName,
-				Email = email,
-				Phone = string.IsNullOrWhiteSpace(phone) ? null : phone
-			};
+			IEventService eventService = new EventService(context);
+			IVenueService venueService = new VenueService(context);
+			IOrderService orderService = new OrderService(context);
+			ITicketService ticketService = new TicketService(context);
+			ITagService tagService = new TagService(context);
 
-			// Save to database
-			customerService.Create(customer);
-			Console.WriteLine("Customer created!");
+			// Skapa alla menyer
+			var customerMenu = new CustomerMenu(customerService);
+			var eventMenu = new EventMenu(eventService, venueService);
+			var venueMenu = new VenueMenu(venueService);
+			var orderMenu = new OrderMenu(orderService, customerService, eventService, ticketService);
+			var tagMenu = new TagMenu(tagService, eventService);
+			var reportMenu = new ReportMenu(context);
 
-			var customers = customerService.GetAll();
+			// Starta huvudmenyn
+			var mainMenu = new MainMenu(
+				customerMenu,
+				eventMenu,
+				venueMenu,
+				orderMenu,
+				tagMenu,
+				reportMenu);
 
-			Console.WriteLine("Customers:");
-			foreach (var c in customers)
-			{
-				Console.WriteLine($"{c.CustomerId} - {c.FirstName} {c.LastName} ({c.Email})");
-
-			}
-
-
-			// Quick test: can we connect?
-			var canConnect = await context.Database.CanConnectAsync();
-			Console.WriteLine($"Can connect: {canConnect}");
-
+			mainMenu.Run();
 		}
 	}
 }
